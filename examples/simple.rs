@@ -10,7 +10,7 @@ async fn main() -> Result<()> {
     tracing_subscriber::fmt::init();
 
     let address = "127.0.0.1:3310";
-    let mut clamd_client = ClamdClientBuilder::tcp_socket(address)?.build();
+    let clamd_client = ClamdClientBuilder::tcp_socket(address)?.build();
     clamd_client.ping().await?;
     debug!("Ping worked!");
     clamd_client.reload().await?;
@@ -35,7 +35,7 @@ async fn main() -> Result<()> {
 
     let result = clamd_client.scan_bytes(&eicar_bytes).await?;
     match result {
-        ScanResult::Malignent { infection_types } => {
+        ScanResult::Malignant { infection_types } => {
             debug!("clamd found a virus(es):\n{}", infection_types.join("\n"))
         }
         _ => (),
