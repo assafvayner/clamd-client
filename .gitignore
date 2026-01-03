@@ -2,6 +2,10 @@ Cargo.lock
 target/
 *.~undo-tree~
 
+# clamav install files
+*.pkg
+*.deb
+
 # clamd
 *.cvd
 *.cld
@@ -9,3 +13,7 @@ target/
 *.log
 clamd.conf
 freshclam.conf
+
+# ide
+.idea/
+.vscode/
